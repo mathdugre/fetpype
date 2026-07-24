@@ -48,7 +48,7 @@ fetpype_run \
 - `--masks` provides pre-computed brain masks, bypassing the brain extraction step.
 - `--out` is the directory where all pipeline outputs will be saved. Here we set it to `test_data` itself so that the results are written alongside the input data under `test_data/derivatives/`.
 
-By default the pipeline runs preprocessing, NeSVoR reconstruction, BOUNTI segmentation and Surfpype surface extraction as defined in `configs/default_docker.yaml`. See [Configs](configs.md) for details on how to change the pipeline steps or parameters.
+By default the pipeline runs preprocessing, NeSVoR reconstruction, BOUNTI segmentation and Surfpype surface extraction as defined in the installed `fetpype/configs/default_docker.yaml`. See [Configs](configs.md) for details on how to change the pipeline steps or parameters.
 
 ## Expected output
 

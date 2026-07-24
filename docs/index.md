@@ -29,14 +29,16 @@ This package is actively under deployment in a [public GitHub repository](https:
 
 ## Quick start guide
 ### Installation
-Clone the latest version of the fetpype repository
+Install the latest release as an isolated command-line tool:
 ```
-git clone https://github.com/fetpype/fetpype
+uv tool install fetpype
 ```
 
-Within your desired python environment, install fetpype
+For development, clone the repository and install it in editable mode:
 ```
-pip install -e .
+git clone https://github.com/fetpype/fetpype
+cd fetpype
+pip install -e ".[dev]"
 ```
 
 !!! Note
@@ -86,7 +88,7 @@ The output of the pipeline will be saved in the `derivatives` folder, which will
 #### Choose what you will run
 The pipeline that will be run is defined by a structure of config files. A default pipeline, featuring pre-processing (mask extraction, denoising, cropping and masks), reconstruction (using NeSVoR[@xu2023nesvor]) and segmentation (using BOUNTI[@uus2023bounti]) is defined by the following config file.
 
-It starts by a master config located at `configs/default_docker.yaml` with the following structure
+It starts with the installed master config at `fetpype/configs/default_docker.yaml`:
 ```yaml
 defaults:
   - preprocessing/default # Default preprocessing
@@ -98,12 +100,12 @@ reconstruction:           # Generic reconstruction arguments
   output_resolution: 0.8  # Target resolution for reconstruction
 save_graph: True
 ```
-This config defines a pipeline that will run the default preprocessing step (defined in `configs/preprocessing/default.yaml`), the NeSVoR reconstruction pipeline (defined in `configs/reconstruction/nesvor.yaml`) followed by the BOUNTI segmentation pipeline (defined in `configs/preprocessing/bounti.yaml`). Hydra will go in the corresponding folder and load the files to create a global config defined in a nested manner. Changing the pipeline that you want to run is as easy as changing the reconstruction pipeline from `nesvor` to `niftymic`. 
+This config defines a pipeline that will run the default preprocessing step, the NeSVoR reconstruction pipeline, and the BOUNTI segmentation pipeline. Hydra loads the corresponding files from the installed `fetpype/configs/` tree into a nested configuration. Copy the full config tree before customizing it, then pass the copied master file with `--config`.
 
 The details of the configs, the attributes and methods implemented is available [in this page](pipelines.md).
 
 ### Singularity 
-Fetpype also supports running pipelines using Singularity containers. To run your pipeline with Singularity, ensure that you have Singularity installed and available. Currently, singularity images need to be built manually and saved to a folder. You can indicate the folder in the .yaml file in the "singularity_path" field (see configs/default_sg.yaml for an example). The list of images and their name that are needed to run the pipeline is as follows:
+Fetpype also supports running pipelines using Singularity containers. To run your pipeline with Singularity, ensure that you have Singularity installed and available. Currently, Singularity images need to be built manually and saved to a folder. You can indicate the folder in the YAML file's `singularity_path` field (see `fetpype/configs/default_sg.yaml` in the source distribution for an example). The required images are:
 
 - `nesvor.sif` for the NeSVoR pipeline (junshenxu/nesvor:v0.5.0)
 - `niftymic.sif` for the NiftyMIC pipeline (from renbem/niftymic:latest)

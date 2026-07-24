@@ -17,5 +17,3 @@ singularity:
     --n-levels-bias 1"
 args:
     path_to_output: "nesvor.nii.gz"
-
-

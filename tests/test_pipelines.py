@@ -18,7 +18,12 @@ import itertools
 
 
 # Define options
-pipelines = [create_full_pipeline, create_rec_pipeline, create_seg_pipeline, create_surf_pipeline]
+pipelines = [
+    create_full_pipeline,
+    create_rec_pipeline,
+    create_seg_pipeline,
+    create_surf_pipeline,
+]
 recon_methods = ["niftymic", "nesvor", "svrtk"]
 
 
