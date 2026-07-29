@@ -1,8 +1,13 @@
 import argparse
 import hydra
 import os
+from importlib.resources import files
 from omegaconf import OmegaConf
-from pathlib import Path
+
+
+def get_default_config_path():
+    """Return the installed default Docker configuration path."""
+    return str(files("fetpype").joinpath("configs", "default_docker.yaml"))
 
 
 def get_default_parser(desc):
@@ -77,11 +82,7 @@ def get_default_parser(desc):
     parser.add_argument(
         "--config",
         dest="cfg_path",
-        default=str(
-            Path(__file__).parent.parent.parent
-            / "configs"
-            / "default_docker.yaml"
-        ),
+        default=get_default_config_path(),
         type=str,
         help=(
             "Parameters yaml file specifying the parameters, containers and "
@@ -154,15 +155,13 @@ def init_and_load_cfg(cfg_path):
     Returns:
         cfg: Loaded configuration.
     """
-    # Get the path to this file
-    current_dir = os.path.dirname(os.path.abspath(__file__))
     cfg_path = os.path.abspath(cfg_path)
-    cfg_path = os.path.relpath(cfg_path, current_dir)
     cfg_dir = os.path.dirname(cfg_path)
     cfg_file = os.path.basename(cfg_path)
 
-    # Transform the path into a relative
-    with hydra.initialize(config_path=cfg_dir, version_base="1.2"):
+    with hydra.initialize_config_dir(
+        config_dir=cfg_dir, version_base="1.2"
+    ):
         cfg = hydra.compose(config_name=cfg_file)
     print(OmegaConf.to_yaml(cfg))
     return cfg

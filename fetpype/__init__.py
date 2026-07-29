@@ -1,7 +1,8 @@
-from . import pipelines  # noqa
-from . import nodes  # noqa
-from . import utils  # noqa
-from .definitions import (  # noqa
+"""Fetpype's public package interface."""
+
+from importlib.metadata import PackageNotFoundError, version
+
+from .definitions import (
     VALID_RECONSTRUCTION,
     VALID_SEGMENTATION,
     VALID_SURFACE,
@@ -11,9 +12,18 @@ from .definitions import (  # noqa
     VALID_SURF_TAGS,
 )
 
-__version__ = "unknown"
 try:
-    from ._version import __version__  # noqa
-except ImportError:
-    # We're running in a tree that doesn't have a _version.py
-    pass
+    __version__ = version("fetpype")
+except PackageNotFoundError:
+    __version__ = "unknown"
+
+__all__ = [
+    "VALID_PREPRO_TAGS",
+    "VALID_RECONSTRUCTION",
+    "VALID_RECON_TAGS",
+    "VALID_SEGMENTATION",
+    "VALID_SEG_TAGS",
+    "VALID_SURFACE",
+    "VALID_SURF_TAGS",
+    "__version__",
+]
